@@ -2,9 +2,9 @@ name: Express CI
 
 on:
   push:
-    branches: [ main, dev, test, staging, production ]
+    branches: [ test ]
   pull_request:
-    branches: [ main, dev, test, staging, production ]
+    branches: [ test ]
 
 jobs:
   test:
@@ -29,6 +29,5 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_KEY }}
           script: |
-           cd ~/project
-           git pull origin dev
-             
+           cd ~/project_dev
+           git pull origin test
